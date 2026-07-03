@@ -1,0 +1,14 @@
+<view class="pc" wx:if="{{pros.length || cons.length}}">
+  <view class="pc-col" wx:if="{{pros.length}}">
+    <view class="pc-head pc-good">
+      <text class="pc-dot">✓</text><text>值得</text>
+    </view>
+    <view class="pc-item pc-good-item" wx:for="{{pros}}" wx:key="*this">{{item}}</view>
+  </view>
+  <view class="pc-col" wx:if="{{cons.length}}">
+    <view class="pc-head pc-bad">
+      <text class="pc-dot">!</text><text>避坑</text>
+    </view>
+    <view class="pc-item pc-bad-item" wx:for="{{cons}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>

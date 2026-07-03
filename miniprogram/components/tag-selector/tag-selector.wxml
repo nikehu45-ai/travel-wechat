@@ -1,0 +1,9 @@
+<view class="ts">
+  <view
+    wx:for="{{options}}"
+    wx:key="*this"
+    class="ts-tag {{selected.indexOf(item) >= 0 ? 'ts-on' : ''}}"
+    data-val="{{item}}"
+    bindtap="onToggle"
+  >{{item}}</view>
+</view>

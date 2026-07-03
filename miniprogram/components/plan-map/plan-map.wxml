@@ -1,0 +1,17 @@
+<view class="pm-wrap" style="height: {{height}}">
+  <map
+    wx:if="{{hasPoints}}"
+    id="planMap"
+    class="pm-map"
+    latitude="{{center.latitude}}"
+    longitude="{{center.longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    show-location="{{false}}"
+    enable-rotate="{{false}}"
+  ></map>
+  <view wx:else class="pm-empty">
+    <text>暂无可标注的坐标</text>
+  </view>
+</view>

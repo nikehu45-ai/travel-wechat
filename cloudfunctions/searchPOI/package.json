@@ -1,0 +1,9 @@
+{
+  "name": "searchPOI",
+  "version": "1.0.0",
+  "description": "腾讯地图地点搜索代理（编辑时添加真实景点）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

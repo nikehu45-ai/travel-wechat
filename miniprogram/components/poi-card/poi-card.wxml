@@ -1,0 +1,33 @@
+<view class="poi" bindtap="onTap">
+  <view class="poi-idx" wx:if="{{showIndex}}">{{index + 1}}</view>
+  <view class="poi-body">
+    <view class="poi-top">
+      <view class="poi-name-row">
+        <text class="poi-name ellipsis">{{item.name}}</text>
+        <text class="poi-cat">{{item.category}}</text>
+      </view>
+      <view class="poi-meta">
+        <text wx:if="{{item.recommendTime}}" class="poi-time">⏱ {{item.recommendTime}}</text>
+        <text wx:if="{{item.poiVerified}}" class="poi-verified">📍已核实</text>
+        <text wx:else class="poi-unverified">坐标待确认</text>
+      </view>
+    </view>
+
+    <text wx:if="{{item.address}}" class="poi-addr ellipsis">{{item.address}}</text>
+
+    <view wx:if="{{item.reason}}" class="poi-reason">
+      <text class="poi-reason-tag">推荐理由</text>
+      <text>{{item.reason}}</text>
+    </view>
+
+    <pros-cons pros="{{item.pros}}" cons="{{item.cons}}"></pros-cons>
+
+    <view wx:if="{{item.tips}}" class="poi-tips">💡 {{item.tips}}</view>
+
+    <view class="poi-actions">
+      <view class="poi-nav" catchtap="onNavigate">
+        <text>去这里</text>
+      </view>
+    </view>
+  </view>
+</view>

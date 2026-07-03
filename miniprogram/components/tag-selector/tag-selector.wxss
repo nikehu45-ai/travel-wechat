@@ -1,0 +1,20 @@
+.ts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.ts-tag {
+  padding: 14rpx 30rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  background: #f2f4f6;
+  color: var(--text-sub);
+  border: 2rpx solid transparent;
+  transition: all 0.15s;
+}
+.ts-on {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-color: var(--primary);
+  font-weight: 600;
+}

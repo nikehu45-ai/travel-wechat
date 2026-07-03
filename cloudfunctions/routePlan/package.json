@@ -1,0 +1,9 @@
+{
+  "name": "routePlan",
+  "version": "1.0.0",
+  "description": "多点路线规划（腾讯地图），供地图连线使用",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

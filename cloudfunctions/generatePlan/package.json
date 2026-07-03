@@ -1,0 +1,9 @@
+{
+  "name": "generatePlan",
+  "version": "1.0.0",
+  "description": "调用大模型生成旅行攻略 + 腾讯地图 POI 校验补全",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
