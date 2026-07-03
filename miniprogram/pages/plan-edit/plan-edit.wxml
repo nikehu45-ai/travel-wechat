@@ -1,0 +1,86 @@
+<view class="page-wrap" wx:if="{{plan}}">
+  <!-- 标题编辑 -->
+  <view class="card edit-title-card">
+    <view class="et-label">攻略标题</view>
+    <input class="et-input" value="{{plan.title}}" bindinput="onTitleInput" placeholder="给攻略起个名字" />
+  </view>
+
+  <!-- 天数切换 + 增删天 -->
+  <scroll-view scroll-x class="day-tabs">
+    <view
+      wx:for="{{plan.dayPlans}}"
+      wx:key="index"
+      class="day-tab {{activeDay === index ? 'day-tab-on' : ''}}"
+      data-idx="{{index}}"
+      bindtap="onSwitchDay"
+    >D{{item.day}}</view>
+    <view class="day-tab day-add" bindtap="onAddDay">+ 加一天</view>
+  </scroll-view>
+
+  <!-- 当天主题编辑 -->
+  <view class="card theme-card">
+    <text class="theme-day">Day {{plan.dayPlans[activeDay].day}} 主题</text>
+    <input
+      class="theme-input"
+      value="{{plan.dayPlans[activeDay].theme}}"
+      bindinput="onThemeInput"
+      placeholder="如 市中心经典"
+    />
+    <view class="theme-del" bindtap="onRemoveDay">删除本天</view>
+  </view>
+
+  <!-- 景点列表（可排序/删除/改备注） -->
+  <view class="edit-list">
+    <block wx:for="{{plan.dayPlans[activeDay].items}}" wx:key="index" wx:for-item="poi">
+      <view class="ei">
+        <view class="ei-head">
+          <text class="ei-idx">{{index + 1}}</text>
+          <view class="ei-name-wrap">
+            <text class="ei-name ellipsis">{{poi.name}}</text>
+            <text class="ei-cat">{{poi.category}}</text>
+          </view>
+        </view>
+        <text wx:if="{{poi.address}}" class="ei-addr ellipsis">{{poi.address}}</text>
+        <view wx:if="{{poi.tips}}" class="ei-tips ellipsis">💡 {{poi.tips}}</view>
+
+        <view class="ei-ops">
+          <view class="ei-op" data-idx="{{index}}" bindtap="onMoveUp">↑ 上移</view>
+          <view class="ei-op" data-idx="{{index}}" bindtap="onMoveDown">↓ 下移</view>
+          <view class="ei-op" data-didx="{{activeDay}}" data-iidx="{{index}}" bindtap="onEditTips">✏️ 备注</view>
+          <view class="ei-op ei-op-del" data-idx="{{index}}" bindtap="onDelete">🗑 删除</view>
+        </view>
+      </view>
+    </block>
+
+    <view class="add-poi" bindtap="onAddPOI">
+      <text>＋ 添加景点/地点</text>
+    </view>
+  </view>
+
+  <view style="height: 180rpx"></view>
+</view>
+
+<!-- 备注编辑弹窗 -->
+<view class="modal-mask" wx:if="{{tipsModal.show}}" catchtap="onTipsCancel">
+  <view class="modal" catchtap="">
+    <view class="modal-title">编辑备注/贴士</view>
+    <textarea
+      class="modal-textarea"
+      value="{{tipsModal.value}}"
+      bindinput="onTipsInput"
+      placeholder="记点什么？如 订门票、最佳时间、集合点"
+      maxlength="120"
+      auto-height
+    />
+    <view class="modal-btns">
+      <view class="modal-btn modal-cancel" bindtap="onTipsCancel">取消</view>
+      <view class="modal-btn modal-ok" bindtap="onTipsSave">保存</view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部 -->
+<view class="footbar" wx:if="{{plan}}">
+  <view class="fb-btn fb-ghost" bindtap="onApply">仅预览</view>
+  <view class="fb-btn fb-primary" bindtap="onSaveDone">保存到我的</view>
+</view>

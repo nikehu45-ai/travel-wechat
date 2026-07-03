@@ -61,25 +61,29 @@ async function searchOne(keyword, region) {
 async function verifyPlan(plan) {
   if (!hasKey() || !plan || !plan.dayPlans) return plan
   const region = plan.destination || ''
+  // 收集所有景点，并行校验（串行会因请求过多超出云函数超时）
+  const tasks = []
   for (const day of plan.dayPlans) {
     if (!day.items) continue
     for (const item of day.items) {
-      try {
-        const hit = await searchOne(item.name, region) // 按名 + 城市边界搜索
-        if (hit.poiVerified) {
-          item.poiVerified = true
-          item.location = hit.location
-          if (hit.address) item.address = hit.address
-          // 官方名若明显更完整则采用
-          if (hit.name && hit.name.length >= item.name.length) item.name = hit.name
-        } else {
-          item.poiVerified = false
-        }
-      } catch (e) {
-        item.poiVerified = false
-      }
+      tasks.push(
+        searchOne(item.name, region)
+          .then(hit => {
+            if (hit.poiVerified) {
+              item.poiVerified = true
+              item.location = hit.location
+              if (hit.address) item.address = hit.address
+              // 官方名若明显更完整则采用
+              if (hit.name && hit.name.length >= item.name.length) item.name = hit.name
+            } else {
+              item.poiVerified = false
+            }
+          })
+          .catch(() => { item.poiVerified = false })
+      )
     }
   }
+  await Promise.all(tasks)
   return plan
 }
 

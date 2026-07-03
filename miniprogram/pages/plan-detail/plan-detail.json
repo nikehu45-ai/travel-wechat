@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "poi-card": "../../components/poi-card/poi-card",
+    "plan-map": "../../components/plan-map/plan-map"
+  },
+  "navigationBarTitleText": "攻略详情"
+}

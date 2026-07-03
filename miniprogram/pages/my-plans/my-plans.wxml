@@ -1,0 +1,42 @@
+<view class="page-wrap">
+  <!-- 列表 -->
+  <block wx:if="{{plans.length}}">
+    <view
+      wx:for="{{plans}}"
+      wx:key="_id"
+      class="plan-item card"
+      data-id="{{item._id}}"
+      bindtap="onOpen"
+    >
+      <view class="pi-top">
+        <text class="pi-title ellipsis">{{item.title}}</text>
+        <text class="pi-src {{item.source === 'ai' ? 'src-ai' : 'src-mock'}}">
+          {{item.source === 'ai' ? 'AI' : '示例'}}
+        </text>
+      </view>
+      <view class="pi-meta">
+        <text class="chip">{{item.destination}}</text>
+        <text class="chip">{{item.days}}天</text>
+        <text class="chip">{{item.itemCount}}个地点</text>
+      </view>
+      <text class="pi-summary ellipsis" wx:if="{{item.summary}}">{{item.summary}}</text>
+      <view class="pi-foot">
+        <text class="pi-date">{{item.dateStr}}</text>
+        <view class="pi-del" catchtap="onDelete" data-id="{{item._id}}">删除</view>
+      </view>
+    </view>
+    <view style="height: 40rpx"></view>
+  </block>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{loaded}}" class="empty">
+    <text class="empty-emoji">🗺️</text>
+    <view>还没有保存的攻略</view>
+    <view class="txt-weak" style="margin-top: 12rpx">去生成一份，帮你规划靠谱行程</view>
+    <button class="btn-primary" style="margin-top: 50rpx; width: 60%" bindtap="onGoCreate">去生成攻略</button>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="txt-weak">加载中…</text>
+  </view>
+</view>

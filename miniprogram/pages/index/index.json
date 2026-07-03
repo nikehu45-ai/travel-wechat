@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "tag-selector": "../../components/tag-selector/tag-selector"
+  }
+}

@@ -1,0 +1,62 @@
+<view class="page-wrap">
+  <!-- 顶部标语 -->
+  <view class="hero">
+    <view class="hero-title">不知道去哪玩、怎么排？</view>
+    <view class="hero-sub">告诉我你的偏好，帮你生成靠谱行程，标出哪些值得去、哪些是坑</view>
+  </view>
+
+  <!-- 目的地 -->
+  <view class="card sec">
+    <view class="sec-label">目的地</view>
+    <input
+      class="dest-input"
+      placeholder="想去哪座城市？如 成都"
+      value="{{destination}}"
+      bindinput="onDestInput"
+      confirm-type="done"
+    />
+    <view class="hot-cities">
+      <view
+        wx:for="{{hotCities}}"
+        wx:key="*this"
+        class="hot-city {{destination === item ? 'hot-on' : ''}}"
+        data-city="{{item}}"
+        bindtap="onPickCity"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 天数 -->
+  <view class="card sec">
+    <view class="sec-label">
+      玩几天 <text class="days-val">{{days}} 天</text>
+    </view>
+    <slider
+      min="1" max="10" value="{{days}}" show-value="{{false}}"
+      activeColor="#1aad7f" block-size="24"
+      bindchanging="onDaysChange" bindchange="onDaysChange"
+    />
+  </view>
+
+  <!-- 预算 -->
+  <view class="card sec">
+    <view class="sec-label">预算</view>
+    <tag-selector options="{{budgetOptions}}" selected="{{[budget]}}" single="{{true}}" bind:change="onBudgetChange"></tag-selector>
+  </view>
+
+  <!-- 同行人 -->
+  <view class="card sec">
+    <view class="sec-label">和谁一起</view>
+    <tag-selector options="{{companionOptions}}" selected="{{[companions]}}" single="{{true}}" bind:change="onCompanionChange"></tag-selector>
+  </view>
+
+  <!-- 兴趣 -->
+  <view class="card sec">
+    <view class="sec-label">兴趣偏好 <text class="txt-weak">（可多选）</text></view>
+    <tag-selector options="{{interestOptions}}" selected="{{interests}}" bind:change="onInterestChange"></tag-selector>
+  </view>
+
+  <view style="height: 40rpx"></view>
+  <button class="btn-primary" bindtap="onGenerate">✨ 生成我的专属攻略</button>
+  <view class="tip-line">生成结果可自由编辑、保存和分享</view>
+</view>

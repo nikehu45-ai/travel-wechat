@@ -1,0 +1,29 @@
+<view class="share-page">
+  <!-- 隐藏 canvas 用于绘制 -->
+  <canvas type="2d" id="posterCanvas" class="hidden-canvas"></canvas>
+
+  <!-- 海报预览 -->
+  <view class="poster-box">
+    <block wx:if="{{generating}}">
+      <view class="poster-loading">
+        <view class="pl-spin"></view>
+        <text>海报生成中…</text>
+      </view>
+    </block>
+    <image wx:elif="{{posterPath}}" class="poster-img" src="{{posterPath}}" mode="widthFix" show-menu-by-longpress></image>
+  </view>
+
+  <view class="share-tip">长按图片可保存或转发；也可点下方按钮</view>
+
+  <!-- 操作按钮 -->
+  <view class="share-actions">
+    <button class="share-act" open-type="share">
+      <text class="sa-icon">💬</text>
+      <text>发给好友</text>
+    </button>
+    <button class="share-act" bindtap="onSavePoster">
+      <text class="sa-icon">⬇️</text>
+      <text>保存海报</text>
+    </button>
+  </view>
+</view>

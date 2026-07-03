@@ -1,0 +1,72 @@
+<view class="page-wrap" wx:if="{{plan}}">
+  <!-- 头部概览 -->
+  <view class="hd card">
+    <view class="hd-title">{{plan.title}}</view>
+    <view class="hd-meta">
+      <text class="chip">{{plan.destination}}</text>
+      <text class="chip">{{plan.days}}天</text>
+      <text class="chip" wx:if="{{plan.budget}}">{{plan.budget}}预算</text>
+      <text class="chip" wx:if="{{plan.companions}}">{{plan.companions}}</text>
+      <text class="chip">{{itemCount}}个地点</text>
+    </view>
+    <view class="hd-source {{plan.source === 'ai' ? 'src-ai' : 'src-mock'}}">
+      {{plan.source === 'ai' ? '🤖 AI 实时生成' : '📋 示例攻略（配置大模型后为你实时定制）'}}
+    </view>
+    <view class="hd-summary" wx:if="{{plan.summary}}">{{plan.summary}}</view>
+  </view>
+
+  <!-- 天数切换 -->
+  <scroll-view scroll-x class="day-tabs" wx:if="{{plan.dayPlans.length > 1}}">
+    <view
+      wx:for="{{plan.dayPlans}}"
+      wx:key="day"
+      class="day-tab {{activeDay === index ? 'day-tab-on' : ''}}"
+      data-idx="{{index}}"
+      bindtap="onSwitchDay"
+    >
+      <text class="day-tab-d">D{{item.day}}</text>
+      <text class="day-tab-t ellipsis">{{item.theme}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 当天地图 -->
+  <view class="map-sec">
+    <plan-map items="{{plan.dayPlans[activeDay].items}}" height="360rpx"></plan-map>
+  </view>
+
+  <!-- 当天主题 -->
+  <view class="day-theme">
+    <text class="day-theme-d">Day {{plan.dayPlans[activeDay].day}}</text>
+    <text class="day-theme-t">{{plan.dayPlans[activeDay].theme}}</text>
+  </view>
+
+  <!-- 景点时间线 -->
+  <view class="timeline">
+    <block wx:for="{{plan.dayPlans[activeDay].items}}" wx:key="index" wx:for-item="poi">
+      <view class="tl-row">
+        <view class="tl-line">
+          <view class="tl-dot"></view>
+          <view class="tl-bar" wx:if="{{index < plan.dayPlans[activeDay].items.length - 1}}"></view>
+        </view>
+        <view class="tl-card">
+          <poi-card item="{{poi}}" index="{{index}}"></poi-card>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view style="height: 160rpx"></view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="footbar" wx:if="{{plan}}">
+  <view class="fb-btn fb-ghost" bindtap="onEdit">
+    <text>✏️ 编辑</text>
+  </view>
+  <view class="fb-btn fb-ghost" bindtap="onShare">
+    <text>📤 分享</text>
+  </view>
+  <view class="fb-btn fb-primary {{saved ? 'fb-saved' : ''}}" bindtap="onSave">
+    <text>{{saved ? '✓ 已保存' : '💾 保存到我的'}}</text>
+  </view>
+</view>

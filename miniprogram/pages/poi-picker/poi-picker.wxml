@@ -1,0 +1,55 @@
+<view class="page-wrap">
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索景点/餐厅/地点{{region ? '（' + region + '）' : ''}}"
+      value="{{keyword}}"
+      bindinput="onInput"
+      bindconfirm="onSearch"
+      confirm-type="search"
+      focus
+    />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">搜索中…</view>
+
+  <!-- 结果列表 -->
+  <view wx:if="{{!loading && results.length}}" class="res-list">
+    <view
+      wx:for="{{results}}"
+      wx:key="index"
+      class="res-item"
+      data-idx="{{index}}"
+      bindtap="onPick"
+    >
+      <view class="res-main">
+        <text class="res-name ellipsis">{{item.name}}</text>
+        <text class="res-addr ellipsis">{{item.address || item.category}}</text>
+      </view>
+      <view class="res-add">＋</view>
+    </view>
+  </view>
+
+  <!-- 无 key 提示 -->
+  <view wx:if="{{!loading && searched && noKey}}" class="hint-box">
+    <view class="hint-emoji">🔑</view>
+    <view class="hint-text">未配置腾讯地图 Key，暂不能联网搜索</view>
+    <view class="hint-text">你可以手动添加地点（坐标待确认）</view>
+    <button class="btn-ghost" bindtap="onManualAdd">手动添加「{{keyword}}」</button>
+  </view>
+
+  <!-- 搜不到 -->
+  <view wx:if="{{!loading && searched && !noKey && !results.length}}" class="hint-box">
+    <view class="hint-emoji">🔍</view>
+    <view class="hint-text">没搜到相关地点</view>
+    <button class="btn-ghost" bindtap="onManualAdd">手动添加「{{keyword}}」</button>
+  </view>
+
+  <!-- 未搜索 -->
+  <view wx:if="{{!searched}}" class="hint-box">
+    <view class="hint-emoji">📍</view>
+    <view class="hint-text">搜索真实景点加入行程</view>
+    <view class="hint-text">新增的地点会自动带上真实坐标</view>
+  </view>
+</view>

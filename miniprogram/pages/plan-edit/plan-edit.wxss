@@ -1,0 +1,150 @@
+.edit-title-card { margin-bottom: 20rpx; }
+.et-label { font-size: 26rpx; color: var(--text-sub); margin-bottom: 12rpx; }
+.et-input {
+  height: 80rpx;
+  background: #f5f6f8;
+  border-radius: var(--radius-sm);
+  padding: 0 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.day-tabs { white-space: nowrap; margin-bottom: 20rpx; }
+.day-tab {
+  display: inline-block;
+  padding: 14rpx 34rpx;
+  margin-right: 14rpx;
+  background: #fff;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-sub);
+  box-shadow: var(--shadow);
+  border: 2rpx solid transparent;
+}
+.day-tab-on { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+.day-add { color: var(--primary); background: #fff; }
+
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+}
+.theme-day { flex: none; font-size: 26rpx; color: var(--text-sub); font-weight: 600; }
+.theme-input {
+  flex: 1;
+  height: 68rpx;
+  background: #f5f6f8;
+  border-radius: 10rpx;
+  padding: 0 18rpx;
+  font-size: 28rpx;
+}
+.theme-del { flex: none; font-size: 24rpx; color: #d4380d; }
+
+.edit-list {}
+.ei {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+.ei-head { display: flex; align-items: center; }
+.ei-idx {
+  flex: none;
+  width: 40rpx; height: 40rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1aad7f, #16c79a);
+  color: #fff; font-size: 24rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 16rpx;
+}
+.ei-name-wrap { display: flex; align-items: center; flex: 1; min-width: 0; }
+.ei-name { font-size: 30rpx; font-weight: 700; max-width: 400rpx; }
+.ei-cat {
+  flex: none; margin-left: 12rpx;
+  font-size: 20rpx; color: var(--primary-dark);
+  background: var(--primary-light); padding: 2rpx 12rpx; border-radius: 8rpx;
+}
+.ei-addr { display: block; font-size: 24rpx; color: var(--text-weak); margin: 10rpx 0 0 56rpx; }
+.ei-tips { display: block; font-size: 24rpx; color: #b26a00; margin: 8rpx 0 0 56rpx; }
+
+.ei-ops {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+  padding-left: 56rpx;
+  flex-wrap: wrap;
+}
+.ei-op {
+  font-size: 24rpx;
+  color: var(--text-sub);
+  background: #f2f4f6;
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+}
+.ei-op-del { color: #d4380d; background: #fff1f0; }
+
+.add-poi {
+  text-align: center;
+  padding: 28rpx;
+  border: 2rpx dashed var(--primary);
+  border-radius: var(--radius);
+  color: var(--primary);
+  font-size: 28rpx;
+  font-weight: 600;
+  background: var(--primary-light);
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.modal {
+  width: 84%;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 36rpx;
+}
+.modal-title { font-size: 32rpx; font-weight: 700; margin-bottom: 24rpx; }
+.modal-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background: #f5f6f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+.modal-btns { display: flex; gap: 20rpx; margin-top: 30rpx; }
+.modal-btn {
+  flex: 1; text-align: center;
+  height: 80rpx; line-height: 80rpx;
+  border-radius: 999rpx; font-size: 28rpx; font-weight: 600;
+}
+.modal-cancel { background: #f2f4f6; color: var(--text-main); }
+.modal-ok { background: linear-gradient(135deg, #1aad7f, #16c79a); color: #fff; }
+
+/* 底部栏（复用详情页风格） */
+.footbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 24rpx calc(env(safe-area-inset-bottom) + 16rpx);
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05);
+}
+.fb-btn {
+  flex: 1; height: 84rpx;
+  border-radius: 999rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30rpx; font-weight: 600;
+}
+.fb-ghost { flex: none; padding: 0 50rpx; background: #f2f4f6; color: var(--text-main); }
+.fb-primary { background: linear-gradient(135deg, #1aad7f, #16c79a); color: #fff; }

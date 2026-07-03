@@ -1,0 +1,27 @@
+<view class="gen">
+  <block wx:if="{{!failed}}">
+    <view class="gen-anim">
+      <view class="gen-globe">🧭</view>
+      <view class="gen-ring"></view>
+    </view>
+    <view class="gen-title">正在为你定制专属攻略</view>
+    <view class="gen-steps">
+      <view
+        wx:for="{{steps}}"
+        wx:key="index"
+        class="gen-step {{index <= stepIdx ? 'gen-step-on' : ''}}"
+      >
+        <text class="gen-check">{{index < stepIdx ? '✓' : (index === stepIdx ? '◌' : '')}}</text>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="gen-fail-emoji">😵</view>
+    <view class="gen-title">生成遇到问题</view>
+    <view class="gen-err">{{errMsg}}</view>
+    <button class="btn-primary gen-retry" bindtap="onRetry">重新生成</button>
+    <view class="gen-back" bindtap="onBack">返回修改条件</view>
+  </block>
+</view>
